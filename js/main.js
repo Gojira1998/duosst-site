@@ -377,14 +377,20 @@ function renderCourseDetail() {
        </div>`
     : "";
 
+  const galeriaHtml = (c.fotosReais && c.fotosReais.length)
+    ? `<div class="fotos-reais">
+         ${c.fotosReais.map((f) => `<button type="button" data-ampliar="${f.src}" aria-label="Ampliar: ${f.legenda}"><img src="${f.src}" alt="${f.legenda}" loading="lazy"><span>${f.legenda}</span></button>`).join("")}
+       </div>`
+    : "";
+
   const socialProofHtml = c.dores
-    ? `<div class="social-proof-box">
+    ? `<div class="social-proof-box${galeriaHtml ? " com-fotos" : ""}">
          ${iconSvg("camera", 30)}
          <div>
            <strong>Treinamentos em ação</strong>
            <p>Acompanhe as turmas e o dia a dia dos treinamentos da DUO SST no <a href="https://www.instagram.com/duosstoficial" target="_blank" rel="noopener">Instagram @duosstoficial</a>.</p>
          </div>
-       </div>`
+       </div>${galeriaHtml}`
     : "";
 
   const faqHtml = c.faq && c.faq.length
@@ -482,7 +488,7 @@ function renderCourseDetail() {
     <section>
       <div class="wrap detail-layout">
         <div>
-          ${contentPhotoHtml}
+          ${c.fotosReais ? "" : contentPhotoHtml}
 
           <div class="audience-box">
             ${iconSvg(c.icone, 22)}
@@ -539,6 +545,7 @@ function renderCourseDetail() {
   `;
 
   renderIcons(root);
+  ativarAmpliarFotos(root);
   const flutuante = document.querySelector(".whats-float");
   if (flutuante) flutuante.href = duvidaCursoUrl(c);
   if (!tutorialJaVisto("presencial")) {
@@ -839,3 +846,20 @@ function criarSetasEntreSecoes() {
   });
 }
 document.addEventListener("DOMContentLoaded", () => setTimeout(criarSetasEntreSecoes, 0));
+
+
+// Amplia uma foto real do curso em tela cheia (fecha no clique, no X ou no Esc).
+function ativarAmpliarFotos(root) {
+  root.querySelectorAll("[data-ampliar]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const ov = document.createElement("div");
+      ov.className = "foto-zoom";
+      ov.innerHTML = `<button type="button" class="foto-zoom-x" aria-label="Fechar">×</button><img src="${b.dataset.ampliar}" alt="">`;
+      const fechar = () => { ov.remove(); document.removeEventListener("keydown", onKey); };
+      const onKey = (e) => { if (e.key === "Escape") fechar(); };
+      ov.addEventListener("click", fechar);
+      document.addEventListener("keydown", onKey);
+      document.body.appendChild(ov);
+    });
+  });
+}

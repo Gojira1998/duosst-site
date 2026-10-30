@@ -83,6 +83,9 @@ const COURSES = {
     nota: "Existe também a versão Supervisor de Entrada (carga horária maior, com módulos extras de combate a incêndio). Turma presencial divulgada no Instagram @duosstoficial.",
     imagemHero: "assets/cursos/nr-33-hero.png",
     imagemConteudo: "assets/cursos/nr-33-conteudo.png",
+    fotosReais: [
+      { src: "assets/cursos/reais/nr33-equipamentos.jpg", legenda: "Tripé de resgate, ventilador e equipamentos montados pra prática" },
+    ],
     preco: "R$ 199,00",
     linkCompra: "https://duosst.formasegead.com/curso/nr-33-trabalhador-autorizado-e-vigia/?add-to-cart=118424",
     origemLink: "https://duosst.formasegead.com/curso/nr-33-trabalhador-autorizado-e-vigia/",
@@ -270,6 +273,9 @@ const COURSES = {
     imagemConteudo: "assets/cursos/nr-33-supervisor-conteudo.jpg",
     doresTitulo: "Quem assina a entrada responde por ela",
     doresIntro: "O supervisor de entrada é quem libera ou cancela a PET. Se der errado lá dentro, a primeira pergunta é quem autorizou.",
+    fotosReais: [
+      { src: "assets/cursos/reais/nr33-equipamentos.jpg", legenda: "Tripé de resgate, ventilador e equipamentos montados pra prática" },
+    ],
     dores: [
       {
         "icone": "confinado",
