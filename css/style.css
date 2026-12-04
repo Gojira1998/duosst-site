@@ -131,6 +131,9 @@ nav.main-nav a {
   font-size: 15px;
 }
 nav.main-nav a:hover { color: var(--laranja-texto); text-decoration: none; }
+nav.main-nav a { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 861px) { nav.main-nav { gap: 18px; } nav.main-nav a { font-size: 14px; } }
+@media (max-width: 1000px) and (min-width: 961px) { nav.main-nav { gap: 13px; } nav.main-nav a { font-size: 13.5px; } }
 .nav-toggle { display: none; }
 
 /* Hero */
@@ -980,6 +983,14 @@ footer.site-footer a:hover { color: #fff; }
     color: var(--heading);
     cursor: pointer;
   }
+}
+
+/* 04/12: aba "Soluções empresariais" deixou o menu mais largo; entre 861 e 960px ele vira hambúrguer também */
+@media (max-width: 960px) and (min-width: 861px) {
+  nav.main-nav { position: fixed; top: 76px; left: 0; right: 0; background: var(--surface); flex-direction: column; align-items: flex-start; padding: 20px 24px; border-bottom: 1px solid var(--border); display: none; gap: 20px; }
+  nav.main-nav a { font-size: 15px; }
+  nav.main-nav.open { display: flex; }
+  .nav-toggle { display: block; background: none; border: none; font-size: 26px; color: var(--heading); cursor: pointer; }
 }
 
 /* ===== Parecer da Larissa (14/10): contato comercial, turmas do mês, NR 01, palestras, perícias ===== */
