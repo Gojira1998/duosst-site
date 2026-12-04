@@ -381,3 +381,12 @@ footer img{height:30px;margin-bottom:14px}
 .ly em{position:static;display:block;border-radius:0;padding:8px 12px;flex:none}
 /* 04/12: no celular o topo já tem "Pedir demonstração"; a barra de baixo cobria conteúdo */
 @media (max-width:900px){.stk{display:none!important}.chatb{padding:12px;right:14px;bottom:14px}.chatb svg{width:18px;height:18px}}
+
+/* 04/12: telas do Conclua mais nítidas e maiores no computador; zoom ao clicar */
+.ly{will-change:auto;transform-style:flat}
+@media (min-width:981px){.ly.a{width:40%}.ly.b,.ly.c{width:54%}}
+.ly em::after{content:"clique para ampliar";float:right;font-weight:500;letter-spacing:0;opacity:.7;text-transform:none}
+.zoom{position:fixed;inset:0;z-index:200;background:rgba(10,10,12,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.zoom.on{display:flex}
+.zoom img{max-width:min(1150px,94vw);max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff}
+.zoom button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:38px;line-height:1;cursor:pointer}

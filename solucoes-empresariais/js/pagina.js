@@ -197,10 +197,10 @@ layMM.add("(min-width: 981px)",function(){
   gsap.set(B,{x:6,y:6,rotation:1.5,zIndex:2});
   gsap.set(C,{x:26,y:36,rotation:-1,zIndex:1});
   var tl=gsap.timeline({defaults:{ease:"power2.inOut"}});
-  tl.to(A,{x:-W*.27,y:-H*.02,rotation:0,rotationY:14,z:40,duration:1},0);
-  tl.to(B,{x:W*.2,y:-H*.25,rotation:0,rotationY:-10,z:120,duration:1},0);
-  tl.to(C,{x:W*.2,y:H*.25,rotation:0,rotationY:-10,z:200,duration:1},0);
-  tl.to(layEls,{rotationY:0,z:0,duration:1},1.4);
+  tl.to(A,{x:-W*.28,y:-H*.02,rotation:0,rotationY:10,duration:1},0);
+  tl.to(B,{x:W*.22,y:-H*.25,rotation:0,rotationY:-8,duration:1},0);
+  tl.to(C,{x:W*.22,y:H*.25,rotation:0,rotationY:-8,duration:1},0);
+  tl.to(layEls,{rotationY:0,duration:1},1.4);
   tl.to({}, {duration:.3},2.4);
   var st=ScrollTrigger.create({trigger:"#stage",start:"top top+=70",end:"+=1500",pin:true,scrub:.6,animation:tl,anticipatePin:1,
     onUpdate:function(s){var p=s.progress;setStep(p<.34?0:p<.67?1:2)}});
@@ -222,4 +222,14 @@ gsap.from(".pl.hot",{scale:.94,duration:.9,ease:"power3.out",scrollTrigger:{trig
 gsap.fromTo(".fin",{backgroundColor:"#0E0E10"},{backgroundColor:"#16110b",ease:"none",scrollTrigger:{trigger:".fin",start:"top 80%",end:"top 20%",scrub:true}});
 
 window.addEventListener("load",function(){ScrollTrigger.refresh()});
+})();
+
+/* 04/12: clique numa tela do Conclua abre em tamanho real pra ler */
+(function(){
+  var bx=document.createElement("div"); bx.className="zoom"; bx.setAttribute("role","dialog"); bx.setAttribute("aria-label","Tela ampliada");
+  bx.innerHTML='<button type="button" aria-label="Fechar">×</button><img alt="">'; document.body.appendChild(bx);
+  var im=bx.querySelector("img");
+  function fecha(){bx.classList.toggle("on",false)}
+  bx.addEventListener("click",fecha); document.addEventListener("keydown",function(e){if(e.key==="Escape")fecha()});
+  Array.prototype.forEach.call(document.querySelectorAll(".ly img, .cdet .frame img"),function(i){i.style.cursor="zoom-in";i.addEventListener("click",function(){im.src=i.currentSrc||i.src;im.alt=i.alt;bx.classList.add("on")})});
 })();
