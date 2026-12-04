@@ -384,9 +384,32 @@ footer img{height:30px;margin-bottom:14px}
 
 /* 04/12: telas do Conclua mais nítidas e maiores no computador; zoom ao clicar */
 .ly{will-change:auto;transform-style:flat}
-@media (min-width:981px){.ly.a{width:40%}.ly.b,.ly.c{width:54%}}
+
 .ly em::after{content:"clique para ampliar";float:right;font-weight:500;letter-spacing:0;opacity:.7;text-transform:none}
 .zoom{position:fixed;inset:0;z-index:200;background:rgba(10,10,12,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .zoom.on{display:flex}
 .zoom img{max-width:min(1150px,94vw);max-height:90vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff}
 .zoom button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:38px;line-height:1;cursor:pointer}
+
+/* 04/12: telas legíveis no computador (tela grande, perto do tamanho real) */
+@media (min-width:981px){
+  #checklist .g2{grid-template-columns:1fr;gap:44px}
+  #checklist .txt{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:start}
+  #checklist .txt>*{grid-column:1}
+  #checklist .txt>.checks{grid-column:2;grid-row:1/span 4;align-self:end;margin-top:0}
+  #checklist .txt>.btn{grid-column:2;justify-self:start}
+  #checklist .shots{width:100%;max-width:1150px;margin:0 auto}
+  #checklist .thumbs{grid-template-columns:repeat(4,minmax(0,200px));justify-content:center}
+
+  .lays .stage{grid-template-columns:1fr;height:auto;max-height:none;min-height:0;gap:30px}
+  .lays .steps{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .lays .steps li{cursor:pointer;opacity:.5;padding:10px 0 10px 18px}
+  .lays .steps li:hover{opacity:.8}
+  .lays .steps li.on{opacity:1}
+  .lays .steps li:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+  .lay-scene{height:auto;perspective:none;width:100%;max-width:1150px;margin:0 auto}
+  .ly{display:none;position:relative!important;left:auto!important;top:auto!important;width:100%!important;transform:none!important;outline:0!important}
+  .ly.vis{display:flex}
+}
+.lay-dica{display:none}
+@media (min-width:981px){.lay-dica{display:block;margin-top:14px}.ly em::after{content:none}}
