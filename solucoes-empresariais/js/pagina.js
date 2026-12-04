@@ -75,15 +75,15 @@ dl.classList.add("go");
 
 /* ---------- FAQ e chat ---------- */
 var BOT=[
- {q:"Preciso instalar algum programa?",k:["instal","programa","navegador","baixar","app store"],a:"Não. Os apps abrem no navegador do computador e do celular. O técnico entra com usuário e senha e já trabalha."},
+ {q:"Preciso instalar algum programa?",k:["instal","programa","navegador","baixar","app store"],a:"Não. Os sistemas abrem no navegador do computador e do celular. O técnico entra com usuário e senha e já trabalha."},
  {q:"Quanto custa?",k:["quanto","preço","preco","valor","custa","plano","mensal","mensalidade"],a:function(){var t=T[F];return"Checklist a partir de "+brl(t.c)+" por mês, Gestão SST "+brl(t.g)+" e o Completo (os dois juntos) "+brl(t.k)+", na faixa selecionada. A implantação é de R$ 500 a R$ 1.500, paga uma vez. No anual você paga 10 meses e usa 12. O Conclua SST tem proposta própria."}},
  {q:"Posso trazer minhas planilhas?",k:["planilha","importar","importa","excel","dados antigos"],a:"Sim. A importação das suas planilhas faz parte da implantação, para você não começar do zero."},
  {q:"Meus dados ficam seguros?",k:["segur","dados","sigilo","senha","laudo salv","privacidade"],a:"Cada empresa enxerga só os próprios dados, com acesso por perfil e senha individual. O Conclua SST não guarda nenhum laudo."},
  {q:"Minha equipe não manja de tecnologia",k:["dificuldade","tecnologia","equipe","treinamento da equipe","aprender","difícil","dificil"],a:"A implantação inclui treinamento da equipe. As telas de campo foram feitas para o celular, com botões grandes e poucos passos."},
  {q:"Completo ou separado?",k:["completo","separado","diferença","diferenca","juntos"],a:"O Completo reúne Checklist e Gestão SST por um valor menor que a soma dos dois. Você ganha a operação inteira integrada."},
  {q:"Posso começar só com o Checklist?",k:["começar","comecar","crescer","upgrade","trocar de plano","mudar"],a:"Pode. Você muda para o Completo quando quiser, sem perder o que já foi registrado."},
- {q:"Sou cliente da consultoria",k:["consultoria","desconto","cliente da duo"],a:"Quem já é cliente da consultoria DuoSST tem condição especial nos apps. Fale com a gente e confirmamos o valor."},
- {q:"O que é o Conclua SST?",k:["conclua","laudo","ltcat","pgr","insalubr","periculos"],a:"Você informa o agente e a medição. O app diz se é insalubre, periculoso ou especial, indica EPI e treinamentos e entrega o texto pronto para copiar no documento."},
+ {q:"Sou cliente da consultoria",k:["consultoria","desconto","cliente da duo"],a:"Quem já é cliente da consultoria DuoSST tem condição especial nos sistemas. Fale com a gente e confirmamos o valor."},
+ {q:"O que é o Conclua SST?",k:["conclua","laudo","ltcat","pgr","insalubr","periculos"],a:"Você informa o agente e a medição. O sistema diz se é insalubre, periculoso ou especial, indica EPI e treinamentos e entrega o texto pronto para copiar no documento."},
  {q:"Quantos modelos de checklist?",k:["modelo","checklist","empilhadeira","inspe"],a:"São 113 modelos prontos: empilhadeira, extintores, andaimes, trabalho em altura, veículos, máquinas e mais. Cada item aceita foto e criticidade, e o relatório sai em PDF."}
 ];
 var msgs=$("#msgs"),qs=$("#qs"),chat=$("#chat"),chatb=$("#chatb");
@@ -108,7 +108,7 @@ function upd(){stk.classList.toggle("on",pastHero);stk.classList.toggle("off",vs
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vset.add(e.target);else vset.delete(e.target)});upd()},{rootMargin:"0px"});
   $$("a.btn[data-w]").forEach(function(b){if(!b.closest(".stk")&&!b.closest(".top"))io.observe(b)});
-  io.observe($("#planos .plans"));io.observe($("#stage"));io.observe($("#gestao"));io.observe($("#conclua"));
+  io.observe($("#planos .plans"));io.observe($("#stage"));io.observe($("#checklist"));io.observe($("#gestao"));io.observe($("#conclua"));
 }
 function onS(){pastHero=(window.scrollY||0)>640;upd();var h=document.documentElement;var p=(window.scrollY)/(h.scrollHeight-innerHeight);$("#prog").style.transform="scaleX("+Math.min(1,Math.max(0,p))+")"}
 addEventListener("scroll",onS,{passive:true});onS();
