@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apps DuoSST: inspeções, gestão e laudos de SST em um só lugar</title>
+<meta name="description" content="Checklist DuoSST, Gestão SST e Conclua SST. Três apps feitos por quem faz segurança do trabalho todo dia. Veja os planos e peça a demonstração.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/pagina.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.1.1.3 0 .4-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.4.2.5.3.1.1.1.6-.1 1.2z"/></symbol>
+  <symbol id="ph" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="sh" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bk" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z M9 11h6 M9 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="ch" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="bar">Demonstração ao vivo, sem custo: veja o app funcionando com a rotina da sua empresa antes de decidir.</div>
+
+<header class="top"><div class="w">
+  <a href="../"><img src="img/logo-escuro.png" alt="DuoSst Soluções Empresariais"></a>
+  <nav>
+    <a class="h" href="#apps">Os 3 apps</a>
+    <a class="h" href="#roi">Quanto economiza</a>
+    <a class="h" href="#planos">Planos</a>
+    <a class="h" href="#faq">Dúvidas</a>
+    <a class="btn sm" data-w="Olá! Quero ver uma demonstração dos apps da DuoSST." href="#">Pedir demonstração</a>
+  </nav>
+</div><div class="prog" id="prog"></div></header>
+
+<!-- 01 TOPO -->
+<section class="hero" id="topo">
+<div class="w g2">
+  <div>
+    <span class="tag">Apps DuoSST · feitos por quem faz SST</span>
+    <h1>Pare de perder <span class="hl" id="hlh">inspeção, prazo e laudo</span> em papel e planilha.</h1>
+    <p class="lead">Três apps que tiram a segurança do trabalho do caderno e do WhatsApp: inspeção no celular com foto, gestão de treinamentos e documentos, e conclusão técnica pronta para PGR, LTCAT e laudos.</p>
+    <div class="cta">
+      <a class="btn" data-w="Olá! Quero ver os apps da DuoSST funcionando na minha empresa." href="#"><svg><use href="#wa"/></svg>Quero ver funcionando na minha empresa</a>
+      <a class="btn g" href="#planos">Ver planos e preços</a>
+    </div>
+    <div class="selos">
+      <span><svg><use href="#ck"/></svg>Funciona no celular</span>
+      <span><svg><use href="#ck"/></svg>Sem instalar programa</span>
+      <span><svg><use href="#ck"/></svg>Equipe de SST por trás</span>
+    </div>
+    <p class="price">Planos a partir de <b>R$ 149 por mês</b> · implantação paga uma vez</p>
+  </div>
+  <div class="scene" aria-label="Simulação de uma inspeção no celular">
+    <img class="ghost" src="img/check-01.jpg" alt="Checklist DuoSST: painel de indicadores no computador">
+    <div class="phone" id="phone">
+      <div class="hd">CHECKLIST DUOSST<b>Empilhadeira 01</b></div>
+      <div class="pb"><i id="phb"></i></div>
+      <ul>
+        <li data-s="ok"><span>Freios e direção</span><span class="st">PENDENTE</span></li>
+        <li data-s="ok"><span>Buzina e sinal de ré</span><span class="st">PENDENTE</span></li>
+        <li data-s="crit"><span>Garfos e corrente</span><span class="st">PENDENTE</span><span class="foto">FOTO ANEXADA AO ITEM</span></li>
+        <li data-s="ok"><span>Cinto de segurança</span><span class="st">PENDENTE</span></li>
+      </ul>
+      <div class="go" id="phgo">Gerar relatório em PDF</div>
+    </div>
+    <div class="toast" id="toast">Relatório em PDF pronto</div>
+    <div class="chip c1"><i></i>Criticidade por item</div>
+    <div class="chip c2 g"><i></i>Sem digitar nada</div>
+    <div class="chip c3"><i></i>Foto no próprio item</div>
+  </div>
+</div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- 02 NÚMEROS -->
+<div class="numsec"><div class="w"><div class="nums">
+  <div><b data-n="3">3</b><span>apps que conversam com a rotina do técnico de SST</span></div>
+  <div><b data-n="113">113</b><span>modelos de checklist prontos no app de inspeções</span></div>
+  <div><b data-n="240">240</b><span>agentes nocivos cadastrados no Conclua SST</span></div>
+  <div><b data-n="0">0</b><span>programa para instalar: abre no navegador e no celular</span></div>
+</div></div></div>
+
+<!-- 03 FAIXA -->
+<div class="tape" aria-hidden="true"><div class="run" id="tape"></div></div>
+
+<!-- 04 ANTES E DEPOIS -->
+<section class="paper grid-bg" id="antes">
+<span class="sec-n">§ 01</span>
+<div class="w">
+  <div class="ba" id="ba">
+    <div class="ba-top">
+      <div>
+        <span class="tag">O problema de hoje</span>
+        <h2>Quanto custa fazer SST do jeito antigo?</h2>
+        <p class="lead">Inspeção em papel que ninguém acha na hora da fiscalização. Treinamento que vence sem ninguém ver. Laudo que consome a tarde inteira só para redigir a conclusão.</p>
+      </div>
+      <div class="switch" id="sw" role="switch" aria-checked="false" tabindex="0"><span>Ligar os apps DuoSST</span><i class="k"></i></div>
+    </div>
+    <div class="ba-head"><span class="a">Rotina sem sistema</span><span class="d">Rotina com os apps DuoSST</span></div>
+    <div class="ba-rows">
+      <div class="ba-row"><div class="f a"><i>!</i>Checklist em papel, foto no WhatsApp pessoal, relatório refeito à mão</div><div class="f d"><i>✓</i>Inspeção no celular, com foto, criticidade por item e relatório em PDF na hora</div></div>
+      <div class="ba-row"><div class="f a"><i>!</i>Vencimento de treinamento descoberto na véspera, ou depois</div><div class="f d"><i>✓</i>Treinamentos, documentos e equipamentos num painel único, com prazos à vista</div></div>
+      <div class="ba-row"><div class="f a"><i>!</i>Número de ARPT e PET controlado em planilha que duplica</div><div class="f d"><i>✓</i>Numeração única, sem duplicar, e registro de quem fez o quê</div></div>
+      <div class="ba-row"><div class="f a"><i>!</i>Conclusão de laudo digitada do zero, com risco de citar a norma errada</div><div class="f d"><i>✓</i>Conclusão técnica pronta, com a fundamentação normativa citada</div></div>
+      <div class="ba-row"><div class="f a"><i>!</i>Gestor sem indicador: não sabe o que está crítico agora</div><div class="f d"><i>✓</i>Indicadores gerenciais para decidir com dado, não com achismo</div></div>
+    </div>
+    <div class="stampbox"><div class="stamp">Em conformidade</div></div>
+  </div>
+</div>
+</section>
+
+<!-- 05 OS 3 APPS -->
+<section id="apps" class="grid-bg d">
+<span class="sec-n">§ 02</span>
+<div class="w">
+  <span class="tag">Os 3 apps</span>
+  <h2>Cada app resolve uma dor do dia a dia.</h2>
+  <p class="lead">Use um, use dois ou leve o conjunto completo. Todos abrem no navegador, no computador e no celular.</p>
+  <div class="pick">
+    <a class="card" href="#checklist"><span class="n">APP 01</span><div class="dor">A inspeção ainda é no papel?</div><h3>Checklist DuoSST</h3><p>Inspeção de segurança direto do campo, com foto e relatório em PDF.</p><span class="ir">Ver o app <svg width="18" height="18"><use href="#ck"/></svg></span></a>
+    <a class="card" href="#gestao"><span class="n">APP 02</span><div class="dor">Treinamento e documento vencem sem ninguém ver?</div><h3>Gestão SST</h3><p>O painel da segurança do trabalho da empresa, com prazos à vista.</p><span class="ir">Ver o app <svg width="18" height="18"><use href="#ck"/></svg></span></a>
+    <a class="card" href="#conclua"><span class="n">APP 03</span><div class="dor">O laudo consome a tarde só na conclusão?</div><h3>Conclua SST</h3><p>Você informa o agente e a medição. O app entrega o texto pronto.</p><span class="ir">Ver o app <svg width="18" height="18"><use href="#ck"/></svg></span></a>
+  </div>
+</div>
+</section>
+
+<!-- 06 CHECKLIST -->
+<section class="paper appsec" id="checklist">
+<span class="sec-n">§ 03</span>
+<div class="w g2">
+  <div class="txt">
+    <div class="num">01</div>
+    <span class="tag">Checklist DuoSST</span>
+    <h2>Inspeção de segurança direto do campo.</h2>
+    <p class="lead">Cada funcionário entra com o próprio usuário e encontra só os checklists que a segurança do trabalho vinculou a ele.</p>
+    <ul class="checks">
+      <li><svg><use href="#ck"/></svg><span>113 modelos prontos: empilhadeira, extintores, andaimes, trabalho em altura, veículos, máquinas e mais</span></li>
+      <li><svg><use href="#ck"/></svg><span>Foto no próprio item e criticidade por item</span></li>
+      <li><svg><use href="#ck"/></svg><span>Relatório de inspeção em PDF, sem digitar nada</span></li>
+      <li><svg><use href="#ck"/></svg><span>Etiquetas com QR code para cada equipamento</span></li>
+      <li><svg><use href="#ck"/></svg><span>Indicadores gerenciais da operação</span></li>
+    </ul>
+    <a class="btn" data-w="Olá! Quero conhecer o Checklist DuoSST." href="#">Quero o Checklist</a>
+  </div>
+  <div class="shots">
+    <div class="frame"><div class="bar2"><i></i><i></i><i></i></div><img class="mainshot" id="mainC" src="img/check-01.jpg" alt="Checklist DuoSST: painel de indicadores com conformidade e pendências"></div>
+    <div class="thumbs" id="thC">
+      <button class="on" data-src="img/check-01.jpg" data-alt="Checklist DuoSST: painel de indicadores com conformidade e pendências"><img src="img/check-01.jpg" alt="Painel de indicadores"></button>
+      <button data-src="img/check-02.jpg" data-alt="Checklist DuoSST: equipamentos e situação"><img src="img/check-02.jpg" alt="Equipamentos e situação"></button>
+      <button data-src="img/check-03.jpg" data-alt="Checklist DuoSST: relatório de inspeção"><img src="img/check-03.jpg" alt="Relatório de inspeção"></button>
+      <button data-src="img/check-05.jpg" data-alt="Checklist DuoSST: etiquetas QR das máquinas"><img src="img/check-05.jpg" alt="Etiquetas QR"></button>
+    </div>
+    <p class="cap">Telas reais do app, com dados fictícios de demonstração. Toque nas miniaturas para trocar de tela.</p>
+  </div>
+</div>
+</section>
+
+<!-- 07 GESTÃO -->
+<section class="appsec rev alt grid-bg d" id="gestao">
+<span class="sec-n">§ 04</span>
+<div class="w g2">
+  <div class="txt">
+    <div class="num">02</div>
+    <span class="tag">Gestão SST</span>
+    <h2>O painel da segurança do trabalho da empresa.</h2>
+    <p class="lead">Quem fez o treinamento, o que vence, quais documentos e equipamentos estão em dia, tudo num lugar só.</p>
+    <ul class="checks">
+      <li><svg><use href="#ck"/></svg><span>Empresas, técnicos e jornadas organizados por acesso</span></li>
+      <li><svg><use href="#ck"/></svg><span>Treinamentos com controle de prazo e reciclagem</span></li>
+      <li><svg><use href="#ck"/></svg><span>Numeração única de ARPT e PET, sem duplicar</span></li>
+      <li><svg><use href="#ck"/></svg><span>Checklists de NR em lote, estoque e equipamentos</span></li>
+      <li><svg><use href="#ck"/></svg><span>Perfis de acesso: cada pessoa vê só o que precisa</span></li>
+      <li><svg><use href="#ck"/></svg><span>Backup dos dados e histórico de quem alterou</span></li>
+    </ul>
+    <a class="btn" data-w="Olá! Quero conhecer o Gestão SST." href="#">Quero o Gestão SST</a>
+  </div>
+  <div>
+    <div class="deadl" id="deadl">
+      <div class="hd"><b>Prazos à vista</b><span>Exemplo ilustrativo</span></div>
+      <div class="kpi"><div class="v"><b id="kV">3</b><span>vencendo</span></div><div class="o"><b id="kO">2</b><span>em dia</span></div><div><b>5</b><span>no painel</span></div></div>
+      <div class="drow" data-d="12"><div class="t">Treinamento, trabalho em altura<small>Funcionário A · reciclagem</small></div><div class="bar3"><i style="--w:18%"></i></div><div class="d">vence em 12 dias</div><button type="button">Registrar</button></div>
+      <div class="drow" data-d="25"><div class="t">Documento anexado<small>Empresa exemplo · renovação</small></div><div class="bar3"><i style="--w:32%"></i></div><div class="d">vence em 25 dias</div><button type="button">Registrar</button></div>
+      <div class="drow" data-d="6"><div class="t">Extintores<small>Galpão B · inspeção</small></div><div class="bar3"><i style="--w:9%"></i></div><div class="d">vence em 6 dias</div><button type="button">Registrar</button></div>
+      <div class="drow ok"><div class="t">Treinamento, andaimes<small>Funcionário B · reciclagem</small></div><div class="bar3"><i style="--w:88%"></i></div><div class="d">em dia</div></div>
+      <div class="drow ok"><div class="t">Numeração ARPT e PET<small>Sem duplicar</small></div><div class="bar3"><i style="--w:100%"></i></div><div class="d">em dia</div></div>
+      <div class="dfoot"><span>Clique em Registrar e veja o prazo virar verde.</span><button type="button" id="dAll">Registrar todos</button></div>
+    </div>
+    <p class="cap">Simulação ilustrativa de como o painel mostra os prazos. Abaixo, a tela de entrada real do app.</p>
+    <div class="frame" style="max-width:420px;margin-top:10px"><img src="img/gestao-login.png" alt="Tela de entrada do Gestão SST"></div>
+  </div>
+</div>
+</section>
+
+<!-- 08 CONCLUA (camadas) -->
+<section class="paper lays" id="conclua" style="padding:70px 0 40px">
+<span class="sec-n">§ 05</span>
+<div class="w">
+  <div class="stage" id="stage">
+    <div>
+      <div class="num" style="font:800 clamp(80px,9vw,130px)/.8 'Barlow Condensed',sans-serif;color:transparent;-webkit-text-stroke:2px rgba(217,115,26,.6);margin-bottom:6px">03</div>
+      <span class="tag">Conclua SST</span>
+      <h2 style="font-size:clamp(32px,4vw,54px)">Do número ao texto pronto.</h2>
+      <ul class="steps" id="lst">
+        <li class="on"><b>1 · Você informa</b><span>O agente avaliado e a medição.</span></li>
+        <li><b>2 · O app conclui</b><span>Diz se é insalubre, periculoso ou especial, e indica EPI e treinamentos.</span></li>
+        <li><b>3 · Copie e cole</b><span>Texto pronto para PGR, LTCAT e laudos. Nenhum laudo fica salvo no app: seu cliente, seu sigilo.</span></li>
+      </ul>
+      <p style="margin-top:20px"><a class="btn sm" data-w="Olá! Quero conhecer o Conclua SST." href="#">Quero o Conclua SST</a></p>
+    </div>
+    <div class="lay-scene" id="lsc">
+      <div class="ly a" id="la"><em>1 · INFORMA</em><img src="img/conclua-a.png" alt="Conclua SST: dados de identificação e agente avaliado"></div>
+      <div class="ly b" id="lb"><em>2 · CONCLUI</em><img src="img/conclua-b.png" alt="Conclua SST: situação atual e o que muda cumprindo as recomendações"></div>
+      <div class="ly c" id="lc"><em>3 · TEXTO PRONTO</em><img src="img/conclua-c.png" alt="Conclua SST: textos prontos para copiar no documento"></div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="paper" style="padding:10px 0 80px">
+<div class="w cdet" id="cdet">
+  <div>
+    <ul class="checks">
+      <li><svg><use href="#ck"/></svg><span>Conclusão técnica para PGR, LTCAT e laudos de insalubridade e periculosidade</span></li>
+      <li><svg><use href="#ck"/></svg><span>Mostra a situação atual e o que muda cumprindo as recomendações</span></li>
+      <li><svg><use href="#ck"/></svg><span>Enquadramento químico por nome ou CAS e aposentadoria especial</span></li>
+      <li><svg><use href="#ck"/></svg><span>Fundamentação normativa citada em cada resultado</span></li>
+    </ul>
+    <p class="cap">Telas reais do app, com dados de exemplo.</p>
+  </div>
+  <div style="display:flex;justify-content:center"><div class="frame" style="width:min(250px,100%)"><img src="img/conclua-m.png" alt="Conclua SST no celular"></div></div>
+</div>
+</section>
+
+<!-- 09 CALCULADORA -->
+<section class="paper grid-bg" id="roi" style="border-top:1px solid var(--pln)">
+<span class="sec-n">§ 06</span>
+<div class="w">
+  <span class="tag">Faça a conta</span>
+  <h2>Quanto tempo o app devolve para você?</h2>
+  <p class="lead">Mexa nos controles com a sua realidade. O cálculo é uma estimativa simples, feita só com os números que você coloca.</p>
+  <div class="calc">
+    <div class="in">
+      <label>Inspeções e relatórios por mês <span class="v" id="vI">40</span></label>
+      <input type="range" id="rI" min="5" max="300" value="40">
+      <label>Minutos gastos hoje em cada um (preencher, fotografar, digitar, montar relatório) <span class="v" id="vM">45</span></label>
+      <input type="range" id="rM" min="10" max="120" value="45">
+      <label>Minutos que o app economiza em cada um, você pode mudar <span class="v" id="vE">30</span></label>
+      <input type="range" id="rE" min="5" max="90" value="30">
+    </div>
+    <div class="out">
+      <span>Horas devolvidas por mês</span>
+      <b id="oH">20 h</b>
+      <small id="oS">Em um ano são 240 horas para a equipe usar em campo, treinamento e consultoria.</small>
+      <a class="btn" data-w="Olá! Calculei o tempo que o app devolve e quero conversar sobre os planos." href="#">Quero esse tempo de volta</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 10 PASSOS -->
+<section id="passos">
+<span class="sec-n">§ 07</span>
+<div class="w">
+  <span class="tag">Do primeiro dia ao dia a dia</span>
+  <h2>Em quatro passos você está usando.</h2>
+  <div class="steps4" id="s4">
+    <div class="rail"><i id="rail"></i></div>
+    <div class="stp"><b>1</b><h3>Conversa</h3><p>Você conta quantos funcionários e quais NRs a empresa trabalha. Mostramos o app na sua realidade.</p></div>
+    <div class="stp"><b>2</b><h3>Implantação</h3><p>Cadastramos a empresa, importamos suas planilhas e deixamos os modelos prontos.</p></div>
+    <div class="stp"><b>3</b><h3>Treinamento</h3><p>Treinamos a equipe de campo e a gestão. O técnico aprende em minutos, no próprio celular.</p></div>
+    <div class="stp"><b>4</b><h3>Rotina</h3><p>Inspeção, prazo e laudo andam sozinhos. Você acompanha pelos indicadores e conta com a DuoSST se precisar.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 11 PLANOS -->
+<section class="paper" id="planos">
+<span class="sec-n">§ 08</span>
+<div class="w">
+  <div style="text-align:center">
+    <span class="tag">Planos</span>
+    <h2>Escolha o plano do tamanho da sua empresa.</h2>
+    <p class="lead" style="margin:0 auto">Mensalidade simples e sem taxa escondida. A implantação é cobrada uma vez só.</p>
+  </div>
+  <div class="sw">
+    <div class="pill" id="swF"><button class="on" data-f="1">Até 100 funcionários</button><button data-f="2">101 a 300 funcionários</button></div>
+    <div class="pill" id="swP"><button class="on" data-p="m">Mensal</button><button data-p="a">Anual: 2 meses grátis</button></div>
+  </div>
+  <div class="plans">
+    <div class="pl">
+      <h3>Checklist</h3>
+      <div class="for">Só inspeções, até 10 usuários. Ideal para começar.</div>
+      <div class="pr" id="p1">R$ 149<small>/mês</small></div>
+      <div class="sub" id="s1"></div>
+      <ul><li>113 modelos de checklist</li><li>Foto e criticidade por item</li><li>Relatório PDF e etiquetas QR</li><li>Indicadores gerenciais</li><li>Até 10 usuários</li></ul>
+      <a class="btn g" data-w="Olá! Quero o plano Checklist (até 10 usuários)." href="#">Quero o Checklist</a>
+    </div>
+    <div class="pl hot">
+      <div class="badge">MAIS ESCOLHIDO</div>
+      <h3>Completo</h3>
+      <div class="for">Checklist e Gestão SST juntos. A operação inteira num só lugar.</div>
+      <div class="pr" id="p2">R$ 379<small>/mês</small></div>
+      <div class="sub" id="s2"></div>
+      <ul><li>Tudo do Checklist</li><li>Tudo do Gestão SST</li><li>Treinamentos, ARPT, PET e documentos</li><li>Acessos por perfil</li><li>Suporte na implantação</li></ul>
+      <a class="btn" data-w="Olá! Quero o plano Completo (Checklist + Gestão SST)." href="#">Quero o Completo</a>
+    </div>
+    <div class="pl">
+      <h3>Gestão SST</h3>
+      <div class="for">Treinamentos, documentos, equipamentos e acessos.</div>
+      <div class="pr" id="p3">R$ 297<small>/mês</small></div>
+      <div class="sub" id="s3"></div>
+      <ul><li>Empresas, técnicos e jornadas</li><li>Controle de treinamentos</li><li>Numeração única ARPT e PET</li><li>Estoque e equipamentos</li><li>Backup e histórico</li></ul>
+      <a class="btn g" data-w="Olá! Quero o plano Gestão SST." href="#">Quero o Gestão SST</a>
+    </div>
+  </div>
+  <div class="extra">
+    <div><b>Implantação: R$ 500 a R$ 1.500</b><p>Paga uma vez. Inclui cadastro da empresa, importação das suas planilhas e treinamento da equipe. O valor varia com o tamanho da operação.</p></div>
+    <div><b>Anual com 2 meses grátis</b><p>Pague 10 meses e use 12. É a forma mais barata de ter o sistema e já deixa tudo organizado o ano inteiro.</p></div>
+    <div><b>Desconto para clientes da consultoria</b><p>Quem já contrata a consultoria da DuoSST paga menos. Pergunte pelo seu desconto na conversa.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:44px">
+    <p class="lead" style="margin:0 auto 20px">O <b>Conclua SST</b> tem proposta própria, desenhada para o seu volume de laudos.</p>
+    <a class="btn" data-w="Olá! Quero a proposta do Conclua SST e dos outros apps." href="#">Pedir proposta do Conclua SST</a>
+  </div>
+</div>
+</section>
+
+<!-- 12 POR QUE -->
+<section class="alt grid-bg d">
+<span class="sec-n">§ 09</span>
+<div class="w duo">
+  <div>
+    <span class="tag">Por que a DuoSST</span>
+    <h2>Software feito por quem assina laudo, não por quem só programa.</h2>
+    <p class="lead">Os concorrentes vendem um sistema. A DuoSST entrega o sistema e a técnica por trás: cada regra dos apps foi pensada a partir da rotina de perícia, treinamento e engenharia de segurança.</p>
+    <p style="margin-top:24px"><a class="btn" data-w="Olá! Quero conversar com a equipe técnica da DuoSST sobre os apps." href="#">Falar com a equipe técnica</a></p>
+  </div>
+  <div class="box"><ul>
+    <li>Normas citadas em cada resultado, sem inventar enquadramento</li>
+    <li>Equipe de SST disponível para tirar dúvida de uso e de norma</li>
+    <li>Dados da sua empresa separados dos dados das outras</li>
+    <li>Atualizações do app incluídas na mensalidade</li>
+    <li>Um parceiro só para inspeção, gestão e laudo</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- 13 SEM RISCO -->
+<section class="paper" style="padding:80px 0">
+<span class="sec-n">§ 10</span>
+<div class="w">
+  <span class="tag">Sem risco para começar</span>
+  <h2>Veja antes de decidir. Mude quando precisar.</h2>
+  <div class="risk">
+    <div><div class="ic"><svg><use href="#ph"/></svg></div><b>Demonstração sem custo</b><p>Mostramos o app funcionando com a rotina da sua empresa antes de você decidir.</p></div>
+    <div><div class="ic"><svg><use href="#bk"/></svg></div><b>Suas planilhas entram</b><p>A importação das suas planilhas faz parte da implantação. Você não começa do zero.</p></div>
+    <div><div class="ic"><svg><use href="#sh"/></svg></div><b>Cresça sem perder nada</b><p>Comece só com o Checklist e mude para o Completo quando quiser, sem perder o que já foi registrado.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 14 FAQ -->
+<section id="faq">
+<span class="sec-n">§ 11</span>
+<div class="w" style="max-width:880px">
+  <span class="tag">Dúvidas comuns</span>
+  <h2>O que as empresas perguntam antes de fechar.</h2>
+  <div id="faqs">
+  <details><summary>Preciso instalar algum programa?</summary><p>Não. Os apps abrem no navegador do computador e do celular. O técnico entra com usuário e senha e já trabalha.</p></details>
+  <details><summary>E se minha equipe tiver dificuldade com tecnologia?</summary><p>A implantação inclui treinamento da equipe. As telas de campo foram feitas para o celular, com botões grandes e poucos passos.</p></details>
+  <details><summary>Posso trazer minhas planilhas atuais?</summary><p>Sim. A importação das suas planilhas faz parte da implantação, para você não começar do zero.</p></details>
+  <details><summary>Os dados da minha empresa ficam seguros?</summary><p>Cada empresa enxerga só os próprios dados, com acesso por perfil e senha individual. O Conclua SST não guarda nenhum laudo.</p></details>
+  <details><summary>Qual a diferença entre o plano Completo e comprar separado?</summary><p>O Completo reúne Checklist e Gestão SST por um valor menor que a soma dos dois. Você ganha a operação inteira integrada.</p></details>
+  <details><summary>Posso começar só com o Checklist e crescer depois?</summary><p>Pode. Você muda para o Completo quando quiser, sem perder o que já foi registrado.</p></details>
+  <details><summary>Como funciona o desconto para clientes da consultoria?</summary><p>Quem já é cliente da consultoria DuoSST tem condição especial nos apps. Fale com a gente e confirmamos o valor.</p></details>
+  </div>
+</div>
+</section>
+
+<!-- 15 FECHAMENTO -->
+<section class="fin" id="fim">
+<div class="w">
+  <span class="clock">PRÓXIMA INSPEÇÃO</span>
+  <h2>Da próxima vez, o relatório já sai <span class="hl">pronto</span>.</h2>
+  <p class="lead">Em uma conversa curta mostramos o plano certo para o tamanho da sua empresa e quanto tempo você devolve para a equipe. Sem compromisso.</p>
+  <div class="cta">
+    <a class="btn" data-w="Olá! Quero agendar uma demonstração dos apps DuoSST." href="#"><svg><use href="#wa"/></svg>Agendar minha demonstração</a>
+    <a class="btn g" data-w="Olá! Tenho uma dúvida sobre os planos dos apps DuoSST." href="#">Tirar uma dúvida no WhatsApp</a>
+  </div>
+</div>
+</section>
+
+<footer><div class="w">
+  <img src="img/logo-escuro.png" alt="DuoSst">
+  <p>DuoSST Soluções Empresariais · Segurança do Trabalho, Perícias e Treinamentos · Sete Lagoas, MG</p>
+  <p style="margin-top:6px">Valores sujeitos a confirmação no momento da proposta. Telas de exemplo com dados fictícios.</p>
+</div></footer>
+
+<div class="stk" id="stk"><div>Veja os apps na sua rotina<small>Demonstração sem custo</small></div><a class="btn sm" data-w="Olá! Quero agendar uma demonstração dos apps DuoSST." href="#">Pedir demonstração</a></div>
+
+<button class="chatb" id="chatb" type="button" aria-expanded="false"><svg><use href="#ch"/></svg><span>Tem dúvida?</span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Tire suas dúvidas">
+  <div class="hd"><div>Tem dúvida?<small>Respostas na hora sobre os apps</small></div><button type="button" id="chatx" aria-label="Fechar">×</button></div>
+  <div class="msgs" id="msgs"><div class="m b">Oi! Escolha uma pergunta ou escreva a sua.</div></div>
+  <div class="qs" id="qs"></div>
+  <form id="cf"><input id="ci" placeholder="Escreva sua dúvida" autocomplete="off"><button type="submit">Enviar</button></form>
+</div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/pagina.js"></script>
+</body>
+</html>
