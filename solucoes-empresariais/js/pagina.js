@@ -12,7 +12,7 @@ var hasG=typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined";
 var wide=window.matchMedia("(min-width: 981px)");
 
 /* ---------- faixa ---------- */
-var tp=["Empilhadeira","Extintores","Andaimes","Trabalho em altura","Veículos","Máquinas","PGR","LTCAT","ARPT","PET","Etiquetas QR","Relatório em PDF"];
+var tp=["Treinamentos","Prazos à vista","ARPT","PET","Documentos","Equipamentos","Estoque","Reciclagem","Checklist de NR","Empilhadeira","PGR","LTCAT"];
 var th=tp.map(function(t){return"<span>"+t+"</span>"}).join("");
 $("#tape").innerHTML=th+th+th+th;
 
@@ -61,6 +61,13 @@ $$("#thC button").forEach(function(b){b.onclick=function(){
   setTimeout(function(){im.src=b.dataset.src;im.alt=b.dataset.alt;im.style.opacity=1},180);
 }});
 
+/* galeria Gestão */
+$$("#thG button").forEach(function(b){b.onclick=function(){
+  $$("#thG button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  var im=$("#mainG");im.style.opacity=0;
+  setTimeout(function(){im.src=b.dataset.src;im.alt=b.dataset.alt;im.style.opacity=1},180);
+}});
+
 /* ---------- prazos (Gestão) ---------- */
 var dl=$("#deadl");
 function kpis(){var rows=$$(".drow",dl);var ok=rows.filter(function(r){return r.classList.contains("ok")}).length;$("#kO").textContent=ok;$("#kV").textContent=rows.length-ok}
@@ -75,13 +82,14 @@ dl.classList.add("go");
 
 /* ---------- FAQ e chat ---------- */
 var BOT=[
+ {q:"O que é o Gestão SST?",k:["gestão","gestao","painel","prazo","vencimento","treinamento","arpt","pet","documento","aso","epi","cipa","plano de ação","diretoria"],a:"É o painel da segurança do trabalho da empresa: treinamentos por função com alerta 30 dias antes de vencer, documentos com vencimento, ASO e atestados, EPI e estoque, ARPT e PET com número de controle, acidentes, CIPA, plano de ação e dashboard da diretoria. Cada pessoa vê só o que é dela."},
  {q:"Preciso instalar algum programa?",k:["instal","programa","navegador","baixar","app store"],a:"Não. Os sistemas abrem no navegador do computador e do celular. O técnico entra com usuário e senha e já trabalha."},
- {q:"Quanto custa?",k:["quanto","preço","preco","valor","custa","plano","mensal","mensalidade"],a:function(){var t=T[F];return"Checklist a partir de "+brl(t.c)+" por mês, Gestão SST "+brl(t.g)+" e o Completo (os dois juntos) "+brl(t.k)+", na faixa selecionada. A implantação é de R$ 500 a R$ 1.500, paga uma vez. No anual você paga 10 meses e usa 12. O Conclua SST tem proposta própria."}},
+ {q:"Quanto custa?",k:["quanto","preço","preco","valor","custa","plano","mensal","mensalidade"],a:function(){var t=T[F];return"Gestão SST "+brl(t.g)+" por mês, Checklist a partir de "+brl(t.c)+" e o Completo (os dois juntos) "+brl(t.k)+", na faixa selecionada. A implantação é de R$ 500 a R$ 1.500, paga uma vez. No anual você paga 10 meses e usa 12. O Conclua SST tem proposta própria."}},
  {q:"Posso trazer minhas planilhas?",k:["planilha","importar","importa","excel","dados antigos"],a:"Sim. A importação das suas planilhas faz parte da implantação, para você não começar do zero."},
  {q:"Meus dados ficam seguros?",k:["segur","dados","sigilo","senha","laudo salv","privacidade"],a:"Cada empresa enxerga só os próprios dados, com acesso por perfil e senha individual. O Conclua SST não guarda nenhum laudo."},
  {q:"Minha equipe não manja de tecnologia",k:["dificuldade","tecnologia","equipe","treinamento da equipe","aprender","difícil","dificil"],a:"A implantação inclui treinamento da equipe. As telas de campo foram feitas para o celular, com botões grandes e poucos passos."},
  {q:"Completo ou separado?",k:["completo","separado","diferença","diferenca","juntos"],a:"O Completo reúne Checklist e Gestão SST por um valor menor que a soma dos dois. Você ganha a operação inteira integrada."},
- {q:"Posso começar só com o Checklist?",k:["começar","comecar","crescer","upgrade","trocar de plano","mudar"],a:"Pode. Você muda para o Completo quando quiser, sem perder o que já foi registrado."},
+ {q:"Posso começar por um sistema só?",k:["começar","comecar","crescer","upgrade","trocar de plano","mudar"],a:"Pode. Você muda para o Completo quando quiser, sem perder o que já foi registrado."},
  {q:"Sou cliente da consultoria",k:["consultoria","desconto","cliente da duo"],a:"Quem já é cliente da consultoria DuoSST tem condição especial nos sistemas. Fale com a gente e confirmamos o valor."},
  {q:"O que é o Conclua SST?",k:["conclua","laudo","ltcat","pgr","insalubr","periculos"],a:"Você informa o agente e a medição. O sistema diz se é insalubre, periculoso ou especial, indica EPI e treinamentos e entrega o texto pronto para copiar no documento."},
  {q:"Quantos modelos de checklist?",k:["modelo","checklist","empilhadeira","inspe"],a:"São 113 modelos prontos: empilhadeira, extintores, andaimes, trabalho em altura, veículos, máquinas e mais. Cada item aceita foto e criticidade, e o relatório sai em PDF."}
@@ -118,8 +126,8 @@ $$(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var
 
 /* ---------- simulação do celular (topo) ---------- */
 var lis=$$("#phone li"),phb=$("#phb"),go=$("#phgo"),toast=$("#toast");
-function resetPh(){lis.forEach(function(l){l.classList.remove("ok","crit");l.querySelector(".st").textContent="PENDENTE"});phb.style.width="0%";go.classList.remove("on");toast.style.opacity=0}
-function mark(i){var l=lis[i],s=l.dataset.s;l.classList.add(s);l.querySelector(".st").textContent=s==="ok"?"CONFORME":"CRÍTICO";phb.style.width=((i+1)/lis.length*100)+"%"}
+function resetPh(){lis.forEach(function(l){l.classList.remove("ok","crit");l.querySelector(".st").textContent=l.dataset.p||"PENDENTE"});phb.style.width="0%";go.classList.remove("on");toast.style.opacity=0}
+function mark(i){var l=lis[i],s=l.dataset.s;l.classList.add(s);l.querySelector(".st").textContent=s==="ok"?(l.dataset.e||"EM DIA"):"CRÍTICO";phb.style.width=((i+1)/lis.length*100)+"%"}
 function finalPh(){lis.forEach(function(_,i){mark(i)});go.classList.add("on")}
 
 /* ---------- movimento ---------- */
