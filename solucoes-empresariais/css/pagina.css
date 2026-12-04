@@ -376,3 +376,8 @@ footer img{height:30px;margin-bottom:14px}
 @media (max-width:900px){.top nav a.volta .vt-l{display:none}.top nav{gap:14px}}
 .top nav a.volta .vt-c{display:none}
 @media (max-width:900px){.top nav a.volta .vt-c{display:inline}}
+/* 04/12: etiqueta das telas do Conclua vira faixa no topo do cartão, sem cobrir a tela */
+.ly{display:flex;flex-direction:column}
+.ly em{position:static;display:block;border-radius:0;padding:8px 12px;flex:none}
+/* 04/12: no celular o topo já tem "Pedir demonstração"; a barra de baixo cobria conteúdo */
+@media (max-width:900px){.stk{display:none!important}.chatb{padding:12px;right:14px;bottom:14px}.chatb svg{width:18px;height:18px}}
