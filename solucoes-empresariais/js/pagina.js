@@ -94,8 +94,8 @@ function ask(q){
   add("u",esc(q));var n=q.toLowerCase(),best=null,sc=0;
   BOT.forEach(function(b){var s=0;b.k.forEach(function(k){if(n.indexOf(k)>-1)s++});if(n===b.q.toLowerCase())s+=5;if(s>sc){sc=s;best=b}});
   setTimeout(function(){
-    if(best){var a=typeof best.a==="function"?best.a():best.a;add("b",esc(a)+' <br><a target="_blank" rel="noopener" href="'+wl("Olá! Tenho uma dúvida sobre os apps da DuoSST: "+q)+'">Falar com a equipe no WhatsApp</a>')}
-    else add("b",'Essa eu prefiro responder com a equipe. <a target="_blank" rel="noopener" href="'+wl("Olá! Tenho uma dúvida sobre os apps da DuoSST: "+q)+'">Chamar no WhatsApp</a>');
+    if(best){var a=typeof best.a==="function"?best.a():best.a;add("b",esc(a)+' <br><a target="_blank" rel="noopener" href="'+wl("Olá! Tenho uma dúvida sobre as soluções empresariais da DuoSST: "+q)+'">Falar com a equipe no WhatsApp</a>')}
+    else add("b",'Essa eu prefiro responder com a equipe. <a target="_blank" rel="noopener" href="'+wl("Olá! Tenho uma dúvida sobre as soluções empresariais da DuoSST: "+q)+'">Chamar no WhatsApp</a>');
   },380);
 }
 $("#cf").onsubmit=function(e){e.preventDefault();var v=$("#ci").value.trim();if(!v)return;$("#ci").value="";ask(v)};
