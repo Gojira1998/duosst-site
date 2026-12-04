@@ -179,8 +179,6 @@ ScrollTrigger.batch(els,{start:"top 92%",once:true,onEnter:function(b){gsap.to(b
 ScrollTrigger.create({trigger:"#ba",start:"top 45%",once:true,onEnter:function(){gsap.delayedCall(.9,function(){if(!ba._u)flip(true)})}});
 
 /* app Checklist: moldura se inclina com a rolagem */
-gsap.fromTo("#checklist .shots .frame",{rotationY:-10,rotationX:4,transformPerspective:1200},{rotationY:0,rotationX:0,ease:"none",scrollTrigger:{trigger:"#checklist",start:"top 80%",end:"center 45%",scrub:true}});
-gsap.fromTo("#deadl",{rotationY:9,transformPerspective:1300},{rotationY:0,ease:"none",scrollTrigger:{trigger:"#gestao",start:"top 80%",end:"center 45%",scrub:true}});
 /* barras de prazo entram ao ver */
 var drs=$$(".drow .bar3 i",dl);
 dl.classList.remove("go");
@@ -231,5 +229,5 @@ window.addEventListener("load",function(){ScrollTrigger.refresh()});
   var im=bx.querySelector("img");
   function fecha(){bx.classList.toggle("on",false)}
   bx.addEventListener("click",fecha); document.addEventListener("keydown",function(e){if(e.key==="Escape")fecha()});
-  Array.prototype.forEach.call(document.querySelectorAll(".ly img, .cdet .frame img"),function(i){i.style.cursor="zoom-in";i.addEventListener("click",function(){im.src=i.currentSrc||i.src;im.alt=i.alt;bx.classList.add("on")})});
+  Array.prototype.forEach.call(document.querySelectorAll(".ly img, .frame img"),function(i){i.style.cursor="zoom-in";i.addEventListener("click",function(){im.src=i.currentSrc||i.src;im.alt=i.alt;bx.classList.add("on")})});
 })();
