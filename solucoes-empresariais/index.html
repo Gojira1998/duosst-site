@@ -11,7 +11,7 @@
 <meta property="og:title" content="Gestão SST DuoSST: treinamentos, documentos e prazos num painel só">
 <meta property="og:description" content="O painel da segurança do trabalho da empresa, feito por quem faz SST. Peça a demonstração sem custo.">
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/pagina.css?v=0412h">
+<link rel="stylesheet" href="css/pagina.css?v=0412i">
 </head>
 <body>
 
@@ -154,7 +154,21 @@
     <a class="btn" data-w="Olá! Quero conhecer o Gestão SST." href="#">Quero o Gestão SST</a>
   </div>
   <div>
-    <div class="deadl" id="deadl">
+    <div class="reel" id="reel" aria-label="Telas reais do Gestão SST em sequência animada">
+      <div class="rb"><i></i><i></i><i></i><span>Gestão SST, telas reais com dados de exemplo</span></div>
+      <div class="rv" id="rv">
+        <div class="sc on" data-ox="34" data-oy="38" data-z="1.7"><div class="cam"><img src="img/reel-1-treinamentos.jpg" alt="Gestão SST: controle de vencimento de treinamentos por função" width="1500" height="938"><i class="rg" style="left:30.00%;top:34.60%;width:9.30%;height:7.09%"></i><i class="rg" style="left:30.00%;top:41.96%;width:9.30%;height:6.74%"></i><i class="rg" style="left:30.00%;top:48.98%;width:9.30%;height:9.54%"></i></div></div>
+        <div class="sc" data-ox="80" data-oy="50" data-z="1.55"><div class="cam"><img src="img/reel-2-plano.jpg" alt="Gestão SST: plano de ações com prazo e custo" width="1500" height="938" loading="lazy"><i class="rg" style="left:79.67%;top:24.95%;width:18.33%;height:11.41%"></i><i class="rg" style="left:60.00%;top:24.95%;width:18.67%;height:11.41%"></i><i class="rg" style="left:66.67%;top:44.88%;width:31.33%;height:10.02%"></i></div></div>
+        <div class="sc" data-ox="75" data-oy="62" data-z="1.7"><div class="cam"><img src="img/reel-3-epi.jpg" alt="Gestão SST: itens de EPI com saldo e aviso de pedido" width="1500" height="938" loading="lazy"><i class="rg" style="left:56.25%;top:56.16%;width:8.41%;height:3.03%"></i><i class="rg" style="left:56.25%;top:63.12%;width:8.41%;height:3.03%"></i><i class="rg" style="left:56.25%;top:70.15%;width:8.41%;height:3.03%"></i></div></div>
+        <div class="sc" data-ox="50" data-oy="55" data-z="1.45"><div class="cam"><img src="img/reel-4-diretoria.jpg" alt="Gestão SST: indicadores de segurança para a diretoria" width="1500" height="938" loading="lazy"><i class="rg" style="left:64.43%;top:27.22%;width:27.57%;height:15.50%"></i><i class="mk" id="mk" style="left:8.52%;top:64.20%;width:49.25%;height:18.17%"></i></div></div>
+        <div class="capt" id="capt">Alerta 30 dias antes de vencer</div>
+      </div>
+      <div class="rn" id="rn">
+        <button type="button" class="on">Treinamentos</button><button type="button">Plano de ação</button><button type="button">EPI e estoque</button><button type="button">Diretoria</button>
+      </div>
+    </div>
+    <p class="cap">Telas reais do sistema em sequência, com dados de exemplo. Abaixo, uma simulação ilustrativa dos prazos: clique em Registrar.</p>
+    <div class="deadl" id="deadl" style="margin-top:22px">
       <div class="hd"><b>Prazos à vista</b><span>Exemplo ilustrativo</span></div>
       <div class="kpi"><div class="v"><b id="kV">3</b><span>vencendo</span></div><div class="o"><b id="kO">2</b><span>em dia</span></div><div><b>5</b><span>no painel</span></div></div>
       <div class="drow" data-d="12"><div class="t">Treinamento, trabalho em altura<small>Funcionário A · reciclagem</small></div><div class="bar3"><i style="--w:18%"></i></div><div class="d">vence em 12 dias</div><button type="button">Registrar</button></div>
@@ -163,13 +177,6 @@
       <div class="drow ok"><div class="t">Treinamento, andaimes<small>Funcionário B · reciclagem</small></div><div class="bar3"><i style="--w:88%"></i></div><div class="d">em dia</div></div>
       <div class="drow ok"><div class="t">Numeração ARPT e PET<small>Sem duplicar</small></div><div class="bar3"><i style="--w:100%"></i></div><div class="d">em dia</div></div>
       <div class="dfoot"><span>Clique em Registrar e veja o prazo virar verde.</span><button type="button" id="dAll">Registrar todos</button></div>
-    </div>
-    <p class="cap">Simulação ilustrativa de como o painel mostra os prazos. Abaixo, telas reais do sistema, com dados de exemplo.</p>
-    <div class="frame" style="margin-top:14px"><div class="bar2"><i></i><i></i><i></i></div><img class="mainshot" id="mainG" src="img/gestao-treinamentos.jpg" alt="Gestão SST: controle de vencimento de treinamentos"></div>
-    <div class="thumbs t3" id="thG">
-      <button class="on" data-src="img/gestao-treinamentos.jpg" data-alt="Gestão SST: controle de vencimento de treinamentos"><img src="img/gestao-treinamentos.jpg" alt="Treinamentos"></button>
-      <button data-src="img/gestao-plano-acao.jpg" data-alt="Gestão SST: plano de ações com custo e prazo"><img src="img/gestao-plano-acao.jpg" alt="Plano de ação"></button>
-      <button data-src="img/gestao-diretoria.jpg" data-alt="Gestão SST: indicadores da diretoria"><img src="img/gestao-diretoria.jpg" alt="Diretoria"></button>
     </div>
   </div>
 </div>
@@ -242,7 +249,7 @@
     </ul>
     <p class="cap">Telas reais do sistema, com dados de exemplo.</p>
   </div>
-  <div style="display:flex;justify-content:center"><div class="frame" style="width:min(250px,100%)"><img src="img/conclua-m.png?v=0412h" alt="Conclua SST no celular"></div></div>
+  <div style="display:flex;justify-content:center"><div class="frame" style="width:min(250px,100%)"><img src="img/conclua-m.png?v=0412i" alt="Conclua SST no celular"></div></div>
 </div>
 </section>
 
@@ -431,6 +438,6 @@
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
-<script src="js/pagina.js?v=0412h"></script>
+<script src="js/pagina.js?v=0412i"></script>
 </body>
 </html>

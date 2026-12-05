@@ -242,3 +242,36 @@ window.addEventListener("load",function(){ScrollTrigger.refresh()});
   }
   if(mq.addEventListener)mq.addEventListener("change",apply);apply();
 })();
+
+/* 04/12: sequencia animada das telas do Gestão (em código, sem vídeo) */
+(function(){
+  var reel=document.getElementById("reel");if(!reel)return;
+  var scs=Array.prototype.slice.call(reel.querySelectorAll(".sc")),btns=Array.prototype.slice.call(reel.querySelectorAll("#rn button")),capt=document.getElementById("capt");
+  var CAP=["Alerta 30 dias antes de vencer","Plano de ação com prazo e custo","Saldo de EPI e aviso de pedido","Indicadores prontos para a diretoria"];
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i){scs.forEach(function(s,k){s.classList.toggle("on",k===i)});btns.forEach(function(b,k){b.classList.toggle("on",k===i)});capt.textContent=CAP[i]}
+  if(typeof gsap==="undefined"||typeof ScrollTrigger==="undefined"||reduce){
+    btns.forEach(function(b,k){b.onclick=function(){show(k)}});show(0);return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  var tl=gsap.timeline({repeat:-1,paused:true}),D=5,labels=[];
+  scs.forEach(function(sc,i){
+    var cam=sc.querySelector(".cam"),rgs=sc.querySelectorAll(".rg"),t=i*D,z=+sc.dataset.z;
+    labels.push(t);tl.addLabel("s"+i,t);
+    tl.set(sc,{opacity:0},t);
+    tl.add(function(){show(i);scs.forEach(function(s,k){if(k!==i)s.style.opacity=0})},t);
+    tl.fromTo(sc,{opacity:0},{opacity:1,duration:.45,ease:"power1.out"},t);
+    tl.fromTo(cam,{scale:1,transformOrigin:"50% 50%"},{scale:z,transformOrigin:sc.dataset.ox+"% "+sc.dataset.oy+"%",duration:3.4,ease:"power2.inOut"},t+.35);
+    if(rgs.length){
+      tl.fromTo(rgs,{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.35,stagger:.22,ease:"back.out(2)"},t+1.2);
+      tl.to(rgs,{opacity:.35,duration:.4,yoyo:true,repeat:1,stagger:.1},t+2.3);
+    }
+    var mk=sc.querySelector(".mk");
+    if(mk){tl.fromTo(mk,{scaleY:1},{scaleY:0,duration:1.5,ease:"power2.out"},t+.7)}
+    tl.to(sc,{opacity:0,duration:.4,ease:"power1.in"},t+D-.45);
+    tl.set(cam,{scale:1},t+D-.02);
+  });
+  tl.set({}, {}, scs.length*D);
+  btns.forEach(function(b,k){b.onclick=function(){tl.play("s"+k)}});
+  ScrollTrigger.create({trigger:reel,start:"top 92%",end:"bottom 8%",onToggle:function(self){if(self.isActive)tl.play();else tl.pause()}});
+})();
