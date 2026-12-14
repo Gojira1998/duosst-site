@@ -40,10 +40,20 @@
 
 <!-- 01 TOPO -->
 <section class="hero" id="topo">
-<div class="w g2">
-  <div>
+<div class="w">
+  <div class="ht">
     <span class="tag">Gestão SST · feito por quem faz SST</span>
     <h1>Pare de perder <span class="hl" id="hlh">prazos de SST</span> em planilha e papel.</h1>
+  </div>
+  <div class="vid">
+    <video id="apres" autoplay muted loop playsinline preload="auto" poster="video/poster.jpg" aria-label="Vídeo de apresentação do Gestão SST da DuoSST">
+      <source src="video/apresentacao.mp4" type="video/mp4">
+    </video>
+    <button class="som" id="som" type="button">🔊 Ativar som</button>
+  </div>
+</div>
+<div class="w g2">
+  <div>
     <p class="lead">O Gestão SST reúne treinamentos com alerta 30 dias antes de vencer, documentos, ASO, EPI e estoque, ARPT e PET, plano de ação e indicadores para a diretoria, num lugar só. Para completar, o Checklist DuoSST faz a inspeção no celular e o Conclua SST entrega a conclusão do laudo.</p>
     <div class="cta">
       <a class="btn" data-w="Olá! Quero ver o Gestão SST da DuoSST funcionando na minha empresa." href="#"><svg><use href="#wa"/></svg>Quero ver o Gestão funcionando na minha empresa</a>
@@ -76,6 +86,8 @@
   </div>
 </div>
 </section>
+
+<script>(function(){var v=document.getElementById('apres'),b=document.getElementById('som');if(!v||!b)return;function tocar(){var p=v.play();if(p&&p.catch)p.catch(function(){})}tocar();b.addEventListener('click',function(){v.muted=false;v.controls=true;v.currentTime=0;tocar();b.hidden=true})})();</script>
 
 <div class="hazard"></div>
 

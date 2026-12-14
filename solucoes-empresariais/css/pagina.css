@@ -453,3 +453,15 @@ footer img{height:30px;margin-bottom:14px}
 .reel .rn button:first-child{border-left:0}
 .reel .rn button.on{color:#9a4a05;background:var(--orsoft)}
 @media(max-width:560px){.reel .rn button{font-size:10px;padding:10px 2px}.reel .capt{font-size:11px;padding:8px 12px;left:8px;bottom:8px}.reel .rb span{display:none}}
+
+/* 14/12: vídeo de apresentação no topo */
+.hero{padding-top:22px}
+.hero .ht{text-align:center;max-width:940px;margin:0 auto}
+.hero .ht .tag{margin-bottom:8px}
+.hero .ht h1{font-size:clamp(28px,4vw,50px)}
+.vid{position:relative;margin:16px auto 34px;width:min(100%,calc(58vh*16/9))}
+.vid video{width:100%;aspect-ratio:16/9;display:block;border-radius:16px;border:1px solid var(--or);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 6px rgba(242,140,40,.12);background:#000}
+.vid .som{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#111;border:0;border-radius:999px;font:800 15px/1 inherit;font-family:inherit;padding:12px 18px;min-height:44px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.vid .som:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vid .som[hidden]{display:none}
+@media(max-width:600px){.hero{padding-top:14px}.hero .ht h1{font-size:27px}.vid{margin:12px auto 26px}.vid .som{left:10px;bottom:10px;font-size:14px;padding:10px 14px}}
