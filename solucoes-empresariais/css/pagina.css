@@ -469,3 +469,4 @@ footer img{height:30px;margin-bottom:14px}
 .hero .ht .tag::after{content:"";width:26px;height:2px;background:currentColor}
 @media(max-width:600px){.hero .ht .tag{font-size:10.5px;letter-spacing:1px;gap:8px}.hero .ht .tag::before,.hero .ht .tag::after{width:14px}}
 @media(max-width:360px){.hero .ht .tag::before,.hero .ht .tag::after{display:none}}
+.hero .ht .tag::before,.hero .ht .tag::after{display:none}
